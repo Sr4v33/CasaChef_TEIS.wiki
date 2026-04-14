@@ -27,7 +27,7 @@ Se implementó una arquitectura basada en microservicios, donde:
 - **Django** actúa como sistema principal (monolito).
 - **Flask** se utiliza como microservicio para el módulo de pagos.
 - **Nginx** funciona como proxy reverso, enroutando las solicitudes.
-- **PostgreSQL** como base de datos.
+- **SQLite** como base de datos.
 
 ---
 

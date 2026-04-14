@@ -53,4 +53,4 @@ Cliente → Nginx → Django / Flask
        ↙     ↘
    Django    Flask
                 ↓
-           PostgreSQL
+             SQLite

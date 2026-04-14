@@ -44,6 +44,14 @@ Cliente → Nginx → Django / Flask
 
 ---
 
+## Impacto en el sistema
+
+La implementación de este microservicio permite desacoplar el módulo de pagos del sistema principal, facilitando su mantenimiento y evolución independiente.
+
+Además, mejora la escalabilidad del sistema, ya que el microservicio puede ser desplegado y gestionado de forma autónoma sin afectar el resto de la aplicación.
+
+Este enfoque también reduce riesgos al permitir migraciones progresivas mediante el patrón Strangler Fig.
+
 ## Diagrama de Arquitectura
 
 ```text
@@ -54,11 +62,3 @@ Cliente → Nginx → Django / Flask
    Django    Flask
                 ↓
              SQLite
-
-## Impacto en el sistema
-
-La implementación de este microservicio permite desacoplar el módulo de pagos del sistema principal, facilitando su mantenimiento y evolución independiente.
-
-Además, mejora la escalabilidad del sistema, ya que el microservicio puede ser desplegado y gestionado de forma autónoma sin afectar el resto de la aplicación.
-
-Este enfoque también reduce riesgos al permitir migraciones progresivas mediante el patrón Strangler Fig.

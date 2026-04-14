@@ -1,0 +1,56 @@
+# Matriz de Decisión - Estrangulamiento de Módulos
+
+Se evaluaron diferentes módulos del sistema para determinar cuál es el mejor candidato para aplicar el patrón Strangler Fig.
+
+| Módulo   | Complejidad | Impacto en el sistema | Riesgo | Candidato |
+|----------|------------|----------------------|--------|----------|
+| Pagos    | Alta       | Alto                 | Medio  |  Sí     |
+| Usuarios | Media      | Alto                 | Alto   |  No     |
+| Pedidos  | Media      | Medio                | Medio  |  No     |
+
+## Justificación
+
+El módulo de **Pagos** fue seleccionado como candidato a estrangular debido a:
+
+- Su **alto impacto** en el sistema.
+- Es un proceso relativamente **independiente**, lo que facilita su desacoplamiento.
+- Permite validar la arquitectura de microservicios sin afectar módulos críticos como usuarios.
+
+Por esta razón, se implementó como un microservicio utilizando Flask.
+
+# Arquitectura del Sistema
+
+## Descripción General
+
+Se implementó una arquitectura basada en microservicios, donde:
+
+- **Django** actúa como sistema principal (monolito).
+- **Flask** se utiliza como microservicio para el módulo de pagos.
+- **Nginx** funciona como proxy reverso, enroutando las solicitudes.
+- **PostgreSQL** como base de datos.
+
+---
+
+## Flujo de la aplicación
+
+Cliente → Nginx → Django / Flask
+
+---
+
+## Enrutamiento
+
+- Las solicitudes generales son manejadas por **Django**.
+- Las solicitudes relacionadas con pagos (`/api/v2/payments/`) son redirigidas al microservicio en **Flask**.
+
+---
+
+## Diagrama de Arquitectura
+
+```text
+        Cliente
+           ↓
+        Nginx
+       ↙     ↘
+   Django    Flask
+                ↓
+           PostgreSQL
